@@ -2,12 +2,11 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-
 const conectarDB = require("./config/db");
-
 const ventaRoutes = require("./routes/ventaRoutes");
 const loteRoutes = require("./routes/loteRoutes");
 const premiumRoutes = require("./routes/Premiumroutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -22,10 +21,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/ventas", ventaRoutes);
-
 app.use("/api/lotes", loteRoutes);
-
 app.use("/api/premium", premiumRoutes);
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
