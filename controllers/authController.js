@@ -145,7 +145,33 @@ const iniciarSesion = async (req, res) => {
   }
 };
 
+
+// OBTENER USUARIO AUTENTICADO
+const obtenerUsuarioActual = async (req, res) => {
+  try {
+    const usuario = req.usuario;
+
+    return res.status(200).json({
+      usuario: {
+        id: usuario._id,
+        usuario: usuario.usuario,
+        nombre: usuario.nombre,
+        rol: usuario.rol,
+        activo: usuario.activo
+      }
+    });
+
+  } catch (error) {
+    console.error("Error al consultar usuario:", error);
+
+    return res.status(500).json({
+      mensaje: "Error interno del servidor"
+    });
+  }
+};
+
 module.exports = {
   registrarUsuario,
-  iniciarSesion
+  iniciarSesion,
+  obtenerUsuarioActual
 };
