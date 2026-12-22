@@ -8,6 +8,7 @@ const loteRoutes = require("./routes/loteRoutes");
 const premiumRoutes = require("./routes/Premiumroutes");
 const authRoutes = require("./routes/authRoutes");
 const usuarioRoutes = require("./routes/usuarioRoutes");
+const notaRoutes = require("./routes/notaRoutes");
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/lotes", loteRoutes);
 app.use("/api/premium", premiumRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/usuarios", usuarioRoutes);
+app.use("/api/notas", notaRoutes);
 
 const PORT = process.env.PORT || 5000;
 
